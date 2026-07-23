@@ -90,12 +90,7 @@
             outdoor: "outdoor.jpg",
           },
           commercial: [
-            "commercial-1.jpg",
-            "commercial-2.jpg",
-            "commercial-3.jpg",
-            "commercial-4.jpg",
-            "commercial-5.jpg",
-            "commercial-6.jpg",
+            "chamclad.jpg",
           ],
         };
 
@@ -362,24 +357,28 @@
           return (
             <>
               <div className="mx-auto max-w-[88rem] px-4 pb-14 pt-10 md:pb-20 md:pt-16">
-                <div className="grid gap-10 md:grid-cols-[1.15fr_.85fr] md:items-center">
+                <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center">
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Dallas-based | Serving DFW</div>
-                    <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight md:text-6xl">{COPY.heroHeadline}</h1>
-                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-black/68 md:text-lg">{COPY.heroBody}</p>
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Dallas-based | Serving DFW and Texas</div>
+                    <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight md:text-6xl">
+                      Disciplined construction across commercial and custom residential projects.
+                    </h1>
+                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-black/68 md:text-lg">
+                      Star & Brass Group is a veteran-owned construction company serving general contractors, architects, and private clients through specialty commercial installation and luxury custom homebuilding.
+                    </p>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                      <Button variant="primary" onClick={() => go("contact")}>Start a conversation <Icon.ArrowRight className="h-4 w-4" /></Button>
-                      <Button variant="ghost" onClick={() => go("standards")}>Our standards</Button>
+                      <Button variant="primary" onClick={() => go("commercial")}>Commercial projects <Icon.ArrowRight className="h-4 w-4" /></Button>
+                      <Button variant="ghost" onClick={() => go("custom")}>Custom homes <Icon.ArrowRight className="h-4 w-4" /></Button>
                     </div>
                   </div>
 
-                  <Card className="p-6 md:p-8">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Positioning</div>
-                    <p className="mt-4 text-base leading-relaxed text-black/72">{COPY.summary}</p>
-                    <div className="mt-6 grid gap-3 text-sm text-black/72">
-                      <div className="flex items-start gap-3"><Icon.Check className="mt-0.5 h-4 w-4 shrink-0" /><span>Luxury custom focus throughout DFW.</span></div>
-                      <div className="flex items-start gap-3"><Icon.Check className="mt-0.5 h-4 w-4 shrink-0" /><span>Built to be a trusted builder-partner for architects designing in the same price tier of homes we intend to build.</span></div>
-                      <div className="flex items-start gap-3"><Icon.Check className="mt-0.5 h-4 w-4 shrink-0" /><span>Disciplined preconstruction, budgeting, and field execution designed to protect design intent and owner experience.</span></div>
+                  <Card className="overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.12)]">
+                    <div className="flex aspect-video w-full items-center justify-center bg-neutral-50 p-10 md:p-14">
+                      <img
+                        src="logo.png"
+                        alt="Star & Brass Group logo"
+                        className="h-full max-h-72 w-full object-contain"
+                      />
                     </div>
                   </Card>
                 </div>
@@ -388,58 +387,89 @@
               <Divider />
 
               <SectionWrap
-                eyebrow="Visual direction"
-                title="A concept of the capability and standard of our finished products"
-                subtitle="Below is a visual concept of the level of home and finish quality Star & Brass Group is accustomed to building."
-                right={<Button variant="ghost" onClick={() => go("contact")}>Contact us <Icon.ArrowRight className="h-4 w-4" /></Button>}
+                eyebrow="Two service lines"
+                title="Choose the project path that fits your needs"
+                subtitle="The work is different, but the operating standard is the same: clear scopes, disciplined coordination, accountable execution, and professional closeout."
               >
-                <div className="grid gap-6">
-                  <VideoSection />
+                <div className="grid gap-6 md:grid-cols-2">
                   <Card className="p-6 md:p-8">
-                    <div className="text-sm font-semibold uppercase tracking-[0.18em] text-black/45">Under construction</div>
-                    <p className="mt-4 max-w-3xl text-sm leading-relaxed text-black/65">
-                      Check back later for more information on material direction, elevation planning, lighting plan, kitchen concepts, bath concepts, and outdoor living.
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Commercial projects</div>
+                    <h3 className="mt-3 text-2xl font-semibold tracking-tight">Specialty installation for general contractors</h3>
+                    <p className="mt-4 text-sm leading-relaxed text-black/65">
+                      Specialty cladding, sound board, structural and miscellaneous steel, framing and cornice, specialty fencing, equipment screens, and architectural surrounds for HVAC and waste areas.
                     </p>
                     <div className="mt-6">
-                      <ConceptGallery />
+                      <Button variant="primary" onClick={() => go("commercial")}>Explore commercial work <Icon.ArrowRight className="h-4 w-4" /></Button>
+                    </div>
+                  </Card>
+
+                  <Card className="p-6 md:p-8">
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Custom homes</div>
+                    <h3 className="mt-3 text-2xl font-semibold tracking-tight">Luxury residential construction</h3>
+                    <p className="mt-4 text-sm leading-relaxed text-black/65">
+                      Ground-up luxury custom homes and major renovations supported by strong preconstruction, realistic budgeting, design-team coordination, schedule discipline, and detailed home delivery.
+                    </p>
+                    <div className="mt-6">
+                      <Button variant="ghost" onClick={() => go("custom")}>Explore custom homes <Icon.ArrowRight className="h-4 w-4" /></Button>
                     </div>
                   </Card>
                 </div>
+              </SectionWrap>
+
+              <Divider />
+
+              <SectionWrap
+                eyebrow="Why Star & Brass"
+                title="One operating standard across every project"
+                subtitle="Our background combines field construction, building materials, business development, and military leadership. That combination shapes how we plan, communicate, and execute."
+                right={<Button variant="ghost" onClick={() => go("people")}>Meet the founders <Icon.ArrowRight className="h-4 w-4" /></Button>}
+              >
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    ["Clear scopes", "Work is defined early so responsibilities, exclusions, and handoffs are understood."],
+                    ["Field coordination", "Crews, access, materials, sequencing, and adjacent trades are planned before installation."],
+                    ["Professional communication", "Issues are surfaced early, documented clearly, and addressed with ownership."],
+                    ["Detailed closeout", "Punch work, warranties, trade contacts, and turnover records are organized and complete."],
+                  ].map(([title, body]) => (
+                    <Card key={title} className="p-6">
+                      <div className="text-sm font-semibold">{title}</div>
+                      <div className="mt-2 text-sm leading-relaxed text-black/65">{body}</div>
+                    </Card>
+                  ))}
+                </div>
+
+                <Card className="mt-6 p-6 md:p-8">
+                  <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
+                    <div>
+                      <div className="text-xl font-semibold">Have a project worth discussing?</div>
+                      <div className="mt-2 text-sm leading-relaxed text-black/65">Tell us where the project is, what scope you are considering, and your target schedule.</div>
+                    </div>
+                    <Button variant="primary" onClick={() => go("contact")}>Start a conversation <Icon.ArrowRight className="h-4 w-4" /></Button>
+                  </div>
+                </Card>
               </SectionWrap>
             </>
           );
         }
 
-
         function CommercialPhotoGallery() {
-          const captions = [
-            "Specialty cladding installation",
-            "Sound board installation",
-            "Structural steel and framing",
-            "Cornice and exterior details",
-            "Specialty fencing and screens",
-            "Active commercial jobsite",
-          ];
-
           return (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {ASSETS.commercial.map((src, index) => (
-                <Card key={src} className="overflow-hidden">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
-                    <ImageWithFallback
-                      src={src}
-                      alt={captions[index]}
-                      label={`Upload ${src}`}
-                    />
+              <Card className="overflow-hidden">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <ImageWithFallback
+                    src={ASSETS.commercial[0]}
+                    alt="ChamClad installation"
+                    label="Upload chamclad.jpg"
+                  />
+                </div>
+                <div className="p-5">
+                  <div className="text-sm font-semibold">ChamClad installation</div>
+                  <div className="mt-1 text-xs uppercase tracking-[0.16em] text-black/45">
+                    Jobsite photo
                   </div>
-                  <div className="p-5">
-                    <div className="text-sm font-semibold">{captions[index]}</div>
-                    <div className="mt-1 text-xs uppercase tracking-[0.16em] text-black/45">
-                      Jobsite photo
-                    </div>
-                  </div>
-                </Card>
-              ))}
+                </div>
+              </Card>
             </div>
           );
         }
@@ -746,6 +776,7 @@
 
         function App() {
           const nav = useMemo(() => ([
+            { id: "home", label: "Home" },
             { id: "commercial", label: "Commercial Projects" },
             { id: "custom", label: "Custom Homes" },
             { id: "capabilities", label: "Capabilities" },
@@ -754,7 +785,7 @@
             { id: "contact", label: "Contact" },
           ]), []);
 
-          const [page, setPage] = useState("commercial");
+          const [page, setPage] = useState("home");
           const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
           useEffect(() => {
@@ -765,7 +796,7 @@
             <div className="min-h-screen bg-white text-black">
               <header className="sticky top-0 z-50 border-b border-black/10 bg-white/90 backdrop-blur">
                 <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-4 py-4">
-                  <button onClick={() => setPage("commercial")} className="text-left no-select">
+                  <button onClick={() => setPage("home")} className="text-left no-select">
                     <div className="text-lg font-semibold tracking-tight">{BRAND.name}</div>
                     <div className="text-sm text-black/50">{BRAND.city}</div>
                   </button>
@@ -867,6 +898,7 @@
               </header>
 
               <main>
+                {page === "home" && <HomePage go={setPage} />}
                 {page === "commercial" && <CommercialProjectsPage go={setPage} />}
                 {page === "custom" && <CustomHomesPage go={setPage} />}
                 {page === "capabilities" && <CapabilitiesPage go={setPage} />}
