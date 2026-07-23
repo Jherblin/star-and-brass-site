@@ -58,7 +58,7 @@
           emailHref: "mailto:Jimmy@StarAndBrassGroup.com",
           websiteDisplay: "www.StarAndBrassGroup.com",
           websiteHref: "https://www.StarAndBrassGroup.com",
-          serviceArea: "Luxury custom residential projects across DFW",
+          serviceArea: "Commercial specialty installations and luxury custom residential projects across DFW",
           contacts: [
             {
               name: "Jimmy Herblin",
@@ -89,6 +89,14 @@
             bath: "Bath.jpg",
             outdoor: "outdoor.jpg",
           },
+          commercial: [
+            "commercial-1.jpg",
+            "commercial-2.jpg",
+            "commercial-3.jpg",
+            "commercial-4.jpg",
+            "commercial-5.jpg",
+            "commercial-6.jpg",
+          ],
         };
 
         const COPY = {
@@ -361,7 +369,7 @@
                     <p className="mt-6 max-w-2xl text-base leading-relaxed text-black/68 md:text-lg">{COPY.heroBody}</p>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                       <Button variant="primary" onClick={() => go("contact")}>Start a conversation <Icon.ArrowRight className="h-4 w-4" /></Button>
-                      <Button variant="ghost" onClick={() => go("approach")}>How we work</Button>
+                      <Button variant="ghost" onClick={() => go("standards")}>Our standards</Button>
                     </div>
                   </div>
 
@@ -400,6 +408,166 @@
               </SectionWrap>
             </>
           );
+        }
+
+
+        function CommercialPhotoGallery() {
+          const captions = [
+            "Specialty cladding installation",
+            "Sound board installation",
+            "Structural steel and framing",
+            "Cornice and exterior details",
+            "Specialty fencing and screens",
+            "Active commercial jobsite",
+          ];
+
+          return (
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {ASSETS.commercial.map((src, index) => (
+                <Card key={src} className="overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <ImageWithFallback
+                      src={src}
+                      alt={captions[index]}
+                      label={`Upload ${src}`}
+                    />
+                  </div>
+                  <div className="p-5">
+                    <div className="text-sm font-semibold">{captions[index]}</div>
+                    <div className="mt-1 text-xs uppercase tracking-[0.16em] text-black/45">
+                      Jobsite photo
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          );
+        }
+
+        function CommercialProjectsPage({ go }) {
+          const services = [
+            {
+              title: "Specialty cladding installation",
+              body: "Exterior and interior specialty cladding systems installed with close attention to layout, fastening, transitions, trim, and manufacturer requirements.",
+            },
+            {
+              title: "Sound board and acoustic assemblies",
+              body: "Installation of sound-control board and related wall or ceiling assemblies for hotels, multifamily, hospitality, and other commercial environments.",
+            },
+            {
+              title: "Structural steel",
+              body: "Coordination and installation support for structural and miscellaneous steel scopes, including bolted assemblies and field coordination with adjacent trades.",
+            },
+            {
+              title: "Framing and cornice",
+              body: "Selective framing, blocking, backing, cornice, and exterior architectural detail scopes that require accurate layout and disciplined sequencing.",
+            },
+            {
+              title: "Specialty fencing and surrounds",
+              body: "Lightweight aluminum fencing, equipment screens, and architectural surrounds for trash enclosures, exterior HVAC equipment, and service areas.",
+            },
+            {
+              title: "Complex specialty scopes",
+              body: "A practical commercial partner for scopes that fall between major trades and still require planning, supervision, documentation, and dependable execution.",
+            },
+          ];
+
+          return (
+            <SectionWrap
+              eyebrow="Commercial projects"
+              title="Specialty commercial installation"
+              subtitle="Star & Brass Group supports general contractors with specialty exterior, interior, structural, and architectural installation scopes across Texas."
+              right={
+                <Button variant="primary" onClick={() => go("contact")}>
+                  Discuss a commercial scope
+                  <Icon.ArrowRight className="h-4 w-4" />
+                </Button>
+              }
+            >
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {services.map((service) => (
+                  <Card key={service.title} className="p-6">
+                    <div className="text-lg font-semibold">{service.title}</div>
+                    <p className="mt-3 text-sm leading-relaxed text-black/65">
+                      {service.body}
+                    </p>
+                  </Card>
+                ))}
+              </div>
+
+              <div className="mt-10 grid gap-6 md:grid-cols-2">
+                <a
+                  href="https://www.homasote.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group overflow-hidden rounded-[28px] border border-black/10 bg-[#173b2d] p-7 text-white transition hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-white/65">
+                    Sound-control building board
+                  </div>
+                  <div className="mt-5 text-4xl font-black tracking-[-0.04em]">
+                    HOMASOTE
+                  </div>
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75">
+                    Learn more about Homasote sound-control and building board products directly from the manufacturer.
+                  </p>
+                  <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
+                    Visit Homasote
+                    <Icon.ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </div>
+                </a>
+
+                <a
+                  href="https://chamclad.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group overflow-hidden rounded-[28px] border border-black/10 bg-black p-7 text-white transition hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-white/60">
+                    Architectural cladding systems
+                  </div>
+                  <div className="mt-5 text-4xl font-black tracking-[-0.04em]">
+                    ChamClad
+                  </div>
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70">
+                    Explore ChamClad exterior and interior cladding, soffit, column-wrap, and architectural panel products.
+                  </p>
+                  <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
+                    Visit ChamClad
+                    <Icon.ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </div>
+                </a>
+              </div>
+
+              <div className="mt-12">
+                <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">
+                      Commercial field work
+                    </div>
+                    <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                      Jobsite photo gallery
+                    </h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/65">
+                      This gallery is ready for current commercial jobsite photography as projects progress.
+                    </p>
+                  </div>
+                  <Button variant="ghost" onClick={() => go("contact")}>
+                    Request qualifications
+                    <Icon.ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
+
+                <div className="mt-6">
+                  <CommercialPhotoGallery />
+                </div>
+              </div>
+            </SectionWrap>
+          );
+        }
+
+        function CustomHomesPage({ go }) {
+          return <HomePage go={go} />;
         }
 
         function ApproachPage({ go }) {
@@ -452,15 +620,63 @@
           return (
             <SectionWrap
               eyebrow="Capabilities"
-              title="What we build"
-              subtitle="Purpose-built for high-end residential work across DFW’s luxury custom market, with the process and coordination required for architect-led projects and demanding clients."
+              title="Built for complex scopes and high expectations"
+              subtitle="Star & Brass Group supports commercial specialty installations and luxury custom residential work through disciplined preconstruction, clear scopes, field coordination, and accountable closeout."
               right={<Button variant="ghost" onClick={() => go("contact")}>Talk scope <Icon.ArrowRight className="h-4 w-4" /></Button>}
             >
-              <div className="grid gap-4 md:grid-cols-2">
-                <Card className="p-6"><div className="text-sm font-semibold">Luxury custom homes</div><div className="mt-2 text-sm leading-relaxed text-black/65">Purpose-built for high-end custom residential projects requiring disciplined execution and strong coordination.</div></Card>
-                <Card className="p-6"><div className="text-sm font-semibold">Major renovations and additions</div><div className="mt-2 text-sm leading-relaxed text-black/65">Selective work where structure, sequencing, and finish protection matter as much as aesthetics.</div></Card>
-                <Card className="p-6 md:col-span-2"><div className="text-sm font-semibold">Team integration</div><div className="mt-2 text-sm leading-relaxed text-black/65">Architects, interior designers, landscape architects, engineers, homeowners, and trade partners all need to stay aligned. We are built to work inside that structure.</div></Card>
+              <Card className="mb-6 p-6 md:p-8">
+                <div className="grid gap-5 md:grid-cols-[1.1fr_.9fr] md:items-center">
+                  <div>
+                    <div className="text-xl font-semibold">One operating standard across two markets</div>
+                    <div className="mt-3 text-sm leading-relaxed text-black/65">
+                      Commercial work demands schedule reliability, safety, documentation, and coordination with the general contractor. Luxury custom homes demand the same discipline while adding intense attention to design intent, finish quality, and the homeowner experience.
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
+                    <div className="rounded-2xl border border-black/10 bg-neutral-50 px-4 py-3 text-sm font-semibold">Commercial specialty installation</div>
+                    <div className="rounded-2xl border border-black/10 bg-neutral-50 px-4 py-3 text-sm font-semibold">Luxury custom residential</div>
+                  </div>
+                </div>
+              </Card>
+
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <Card className="p-6">
+                  <div className="text-sm font-semibold">Specialty commercial scopes</div>
+                  <div className="mt-2 text-sm leading-relaxed text-black/65">Cladding, sound board, structural steel, framing and cornice, specialty fencing, and equipment or waste-enclosure packages.</div>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="text-sm font-semibold">Luxury custom homes</div>
+                  <div className="mt-2 text-sm leading-relaxed text-black/65">Ground-up custom residences managed from preconstruction through home delivery, with close coordination among owner, architect, designer, engineers, and trades.</div>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="text-sm font-semibold">Major renovations and additions</div>
+                  <div className="mt-2 text-sm leading-relaxed text-black/65">Selective residential work where existing conditions, structural integration, sequencing, and finish protection require experienced oversight.</div>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="text-sm font-semibold">Preconstruction and scope development</div>
+                  <div className="mt-2 text-sm leading-relaxed text-black/65">Plan review, constructability input, assumptions, scope clarification, trade pricing, bid leveling, long-lead planning, and realistic schedule development.</div>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="text-sm font-semibold">Field and trade coordination</div>
+                  <div className="mt-2 text-sm leading-relaxed text-black/65">Daily jobsite leadership, sequencing, access planning, material readiness, quality control, and coordination with adjacent scopes so crews can execute efficiently.</div>
+                </Card>
+
+                <Card className="p-6">
+                  <div className="text-sm font-semibold">Documentation and closeout</div>
+                  <div className="mt-2 text-sm leading-relaxed text-black/65">Clear submittals, RFIs, change documentation, progress reporting, punch management, warranties, trade contacts, final records, and organized turnover.</div>
+                </Card>
               </div>
+
+              <Card className="mt-6 p-6">
+                <div className="text-sm font-semibold">Material and building-science perspective</div>
+                <div className="mt-2 text-sm leading-relaxed text-black/65">
+                  Our background includes building-material distribution and sales as well as field construction. That combination helps us evaluate manufacturer requirements, substrate conditions, fastening, water management, compatibility, sequencing, and long-term performance—not just appearance at installation.
+                </div>
+              </Card>
             </SectionWrap>
           );
         }
@@ -530,15 +746,15 @@
 
         function App() {
           const nav = useMemo(() => ([
-            { id: "home", label: "Home" },
-            { id: "approach", label: "Approach" },
+            { id: "commercial", label: "Commercial Projects" },
+            { id: "custom", label: "Custom Homes" },
             { id: "capabilities", label: "Capabilities" },
             { id: "standards", label: "Standards" },
             { id: "people", label: "People" },
             { id: "contact", label: "Contact" },
           ]), []);
 
-          const [page, setPage] = useState("home");
+          const [page, setPage] = useState("commercial");
           const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
           useEffect(() => {
@@ -549,7 +765,7 @@
             <div className="min-h-screen bg-white text-black">
               <header className="sticky top-0 z-50 border-b border-black/10 bg-white/90 backdrop-blur">
                 <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-4 py-4">
-                  <button onClick={() => setPage("home")} className="text-left no-select">
+                  <button onClick={() => setPage("commercial")} className="text-left no-select">
                     <div className="text-lg font-semibold tracking-tight">{BRAND.name}</div>
                     <div className="text-sm text-black/50">{BRAND.city}</div>
                   </button>
@@ -651,8 +867,8 @@
               </header>
 
               <main>
-                {page === "home" && <HomePage go={setPage} />}
-                {page === "approach" && <ApproachPage go={setPage} />}
+                {page === "commercial" && <CommercialProjectsPage go={setPage} />}
+                {page === "custom" && <CustomHomesPage go={setPage} />}
                 {page === "capabilities" && <CapabilitiesPage go={setPage} />}
                 {page === "standards" && <StandardsPage go={setPage} />}
                 {page === "people" && <PeoplePage go={setPage} />}
@@ -665,7 +881,7 @@
                     <div>
                       <div className="text-sm font-semibold">{BRAND.name}</div>
                       <div className="mt-1 text-xs uppercase tracking-[0.16em] text-black/45">
-                        Dallas-based | Luxury custom residential | Serving DFW
+                        Dallas-based | Commercial specialty work + luxury custom homes | Serving DFW
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-4 md:justify-end">
