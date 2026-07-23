@@ -595,7 +595,60 @@
         }
 
         function CustomHomesPage({ go }) {
-          return <HomePage go={go} />;
+          return (
+            <>
+              <SectionWrap
+                eyebrow="Luxury custom homes"
+                title="A disciplined building process for one-of-a-kind homes"
+                subtitle="Star & Brass Group works with homeowners, architects, and designers to build custom residences where design intent, craftsmanship, budget clarity, and communication all matter."
+                right={<Button variant="primary" onClick={() => go("contact")}>Discuss your home <Icon.ArrowRight className="h-4 w-4" /></Button>}
+              >
+                <div className="grid gap-8 md:grid-cols-[1.05fr_.95fr] md:items-start">
+                  <Card className="p-6 md:p-8">
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Our residential focus</div>
+                    <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Protecting the design while making the project buildable</h2>
+                    <div className="mt-5 grid gap-4 text-sm leading-relaxed text-black/65">
+                      <p>Luxury custom homes are not simply larger construction projects. They require close coordination among the homeowner, architect, interior designer, engineers, consultants, and specialty trades.</p>
+                      <p>Our role is to bring those groups together around clear decisions, realistic pricing, disciplined sequencing, and field execution that respects the architectural vision.</p>
+                    </div>
+                  </Card>
+
+                  <Card className="p-6 md:p-8">
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Best fit</div>
+                    <div className="mt-4 grid gap-3">
+                      {["Ground-up luxury custom homes", "Architect-led residential projects", "Major additions and whole-home renovations", "Projects requiring detailed preconstruction", "Homes with complex materials and assemblies"].map((item) => (
+                        <div key={item} className="flex items-start gap-3 rounded-2xl border border-black/10 bg-neutral-50 p-4">
+                          <Icon.Check className="mt-0.5 h-4 w-4 shrink-0" />
+                          <span className="text-sm font-medium">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </Card>
+                </div>
+
+                <div className="mt-12">
+                  <div className="max-w-3xl">
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">The building experience</div>
+                    <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Structured from preconstruction through home delivery</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-black/65">The goal is not more paperwork. The goal is fewer surprises, better decisions, and a finished home that reflects the work of the entire design and construction team.</p>
+                  </div>
+                  <div className="mt-6"><ProcessCards /></div>
+                </div>
+
+                <div className="mt-12">
+                  <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                    <div>
+                      <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Design direction</div>
+                      <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">The level of detail we are built to support</h2>
+                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/65">These concept images communicate the material coordination, architectural detailing, and finish expectations associated with the homes we intend to build.</p>
+                    </div>
+                    <Button variant="ghost" onClick={() => go("contact")}>Start a conversation <Icon.ArrowRight className="h-4 w-4" /></Button>
+                  </div>
+                  <div className="mt-6"><ConceptGallery /></div>
+                </div>
+              </SectionWrap>
+            </>
+          );
         }
 
         function ApproachPage({ go }) {
@@ -640,71 +693,6 @@
                   <div className="mt-2 text-sm leading-relaxed text-black/65">Construction always involves friction. Our philosophy is that problems should be addressed early, calmly, and directly, with ownership of issues and a bias toward solutions rather than excuses.</div>
                 </Card>
               </div>
-            </SectionWrap>
-          );
-        }
-
-        function CapabilitiesPage({ go }) {
-          return (
-            <SectionWrap
-              eyebrow="Capabilities"
-              title="Built for complex scopes and high expectations"
-              subtitle="Star & Brass Group supports commercial specialty installations and luxury custom residential work through disciplined preconstruction, clear scopes, field coordination, and accountable closeout."
-              right={<Button variant="ghost" onClick={() => go("contact")}>Talk scope <Icon.ArrowRight className="h-4 w-4" /></Button>}
-            >
-              <Card className="mb-6 p-6 md:p-8">
-                <div className="grid gap-5 md:grid-cols-[1.1fr_.9fr] md:items-center">
-                  <div>
-                    <div className="text-xl font-semibold">One operating standard across two markets</div>
-                    <div className="mt-3 text-sm leading-relaxed text-black/65">
-                      Commercial work demands schedule reliability, safety, documentation, and coordination with the general contractor. Luxury custom homes demand the same discipline while adding intense attention to design intent, finish quality, and the homeowner experience.
-                    </div>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
-                    <div className="rounded-2xl border border-black/10 bg-neutral-50 px-4 py-3 text-sm font-semibold">Commercial specialty installation</div>
-                    <div className="rounded-2xl border border-black/10 bg-neutral-50 px-4 py-3 text-sm font-semibold">Luxury custom residential</div>
-                  </div>
-                </div>
-              </Card>
-
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Specialty commercial scopes</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Cladding, sound board, structural steel, framing and cornice, specialty fencing, and equipment or waste-enclosure packages.</div>
-                </Card>
-
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Luxury custom homes</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Ground-up custom residences managed from preconstruction through home delivery, with close coordination among owner, architect, designer, engineers, and trades.</div>
-                </Card>
-
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Major renovations and additions</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Selective residential work where existing conditions, structural integration, sequencing, and finish protection require experienced oversight.</div>
-                </Card>
-
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Preconstruction and scope development</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Plan review, constructability input, assumptions, scope clarification, trade pricing, bid leveling, long-lead planning, and realistic schedule development.</div>
-                </Card>
-
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Field and trade coordination</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Daily jobsite leadership, sequencing, access planning, material readiness, quality control, and coordination with adjacent scopes so crews can execute efficiently.</div>
-                </Card>
-
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Documentation and closeout</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Clear submittals, RFIs, change documentation, progress reporting, punch management, warranties, trade contacts, final records, and organized turnover.</div>
-                </Card>
-              </div>
-
-              <Card className="mt-6 p-6">
-                <div className="text-sm font-semibold">Material and building-science perspective</div>
-                <div className="mt-2 text-sm leading-relaxed text-black/65">
-                  Our background includes building-material distribution and sales as well as field construction. That combination helps us evaluate manufacturer requirements, substrate conditions, fastening, water management, compatibility, sequencing, and long-term performance—not just appearance at installation.
-                </div>
-              </Card>
             </SectionWrap>
           );
         }
@@ -777,7 +765,6 @@
             { id: "home", label: "Home" },
             { id: "commercial", label: "Commercial Projects" },
             { id: "custom", label: "Custom Homes" },
-            { id: "capabilities", label: "Capabilities" },
             { id: "standards", label: "Standards" },
             { id: "people", label: "People" },
             { id: "contact", label: "Contact" },
@@ -899,7 +886,6 @@
                 {page === "home" && <HomePage go={setPage} />}
                 {page === "commercial" && <CommercialProjectsPage go={setPage} />}
                 {page === "custom" && <CustomHomesPage go={setPage} />}
-                {page === "capabilities" && <CapabilitiesPage go={setPage} />}
                 {page === "standards" && <StandardsPage go={setPage} />}
                 {page === "people" && <PeoplePage go={setPage} />}
                 {page === "contact" && <ContactPage />}
