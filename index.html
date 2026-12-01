@@ -22,6 +22,62 @@
       ::-webkit-scrollbar { width: 10px; }
       ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 999px; }
       ::-webkit-scrollbar-track { background: #f5f5f5; }
+
+      body { background:#fafaf8; color:#191919; font-family:Arial,Helvetica,sans-serif; }
+      #root { --paper:#fafaf8; --ink:#191919; --rule:#c9c9c5; }
+      #root .site-shell, #root header, #root footer { background:var(--paper); color:var(--ink); }
+      #root h1, #root h2, #root h3, #root .person-name { font-family:Georgia,'Times New Roman',serif; font-weight:400; letter-spacing:-.035em; }
+      #root h1 { font-size:clamp(2.6rem,5.2vw,4.8rem); line-height:1.06; }
+      #root h2 { font-size:clamp(1.8rem,3vw,2.65rem); line-height:1.16; }
+      #root h3 { font-size:1.5rem; line-height:1.25; }
+      #root main p, #root .editorial-copy { line-height:1.75; }
+      #root .site-width { width:88%; max-width:1240px; margin-left:auto; margin-right:auto; }
+      #root .editorial-block { border:0; border-top:1px solid var(--rule); background:transparent; border-radius:0; box-shadow:none; padding:1.5rem 0; min-width:0; }
+      #root .editorial-button { border-radius:0; box-shadow:none; text-transform:none; letter-spacing:0; }
+      #root .editorial-link { background:transparent; color:var(--ink); border:0; border-bottom:1px solid var(--ink); padding:.35rem 0; }
+      #root .editorial-link:hover { color:#666; background:transparent; }
+      #root .eyebrow { font-size:.72rem; letter-spacing:.09em; color:#666; text-transform:none; }
+      #root .section-head { max-width:850px; margin-bottom:2rem; }
+      #root .section-head h1 { margin:.7rem 0 1.3rem; }
+      #root .section-head p { max-width:720px; font-size:1.08rem; color:#555; }
+      #root .section-head .eyebrow:empty { display:none; }
+      #root .nav-link { font-size:.84rem; font-weight:400; letter-spacing:0; text-transform:none; padding:.35rem 0; border-bottom:1px solid transparent; }
+      #root .nav-link[aria-current=page] { border-bottom-color:#191919; color:#191919; }
+      #root .service-paths { display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--rule); }
+      #root .service-paths > div { padding:2rem 2rem 2rem 0; border:0; }
+      #root .service-paths > div+div { padding-left:2rem; border-left:1px solid var(--rule); }
+      #root .standard-row { display:grid; grid-template-columns:3rem minmax(130px,1fr) 2fr; gap:1.5rem; align-items:start; padding:1.5rem 0; border-top:1px solid var(--rule); }
+      #root .standard-number { font-family:Georgia,serif; font-size:1.6rem; color:#888; }
+      #root .standard-row h3 { margin:0; }
+      #root .standard-row p { margin:0; color:#555; }
+      #root .commercial-scopes { display:grid; grid-template-columns:1fr; gap:0; }
+      #root .commercial-scopes > div { display:grid; grid-template-columns:1fr 2fr; gap:2rem; }
+      #root .commercial-scopes > div p { margin-top:0; }
+      #root .statement { background:#222; color:#fafaf8; padding:2.7rem 3rem; border:0; margin:2.5rem 0; }
+      #root .statement p { color:#e0e0dc; }
+      #root .manufacturer { display:block; padding:1.5rem 0; border-top:1px solid var(--rule); color:#191919; background:transparent; border-radius:0; box-shadow:none; transform:none; }
+      #root .manufacturer p, #root .manufacturer .eyebrow { color:#555; }
+      #root .custom-editorial { display:grid; grid-template-columns:1fr; gap:0; }
+      #root .custom-editorial > div { display:grid; grid-template-columns:1fr 1.65fr; gap:2rem; }
+      #root .custom-editorial > div p { margin-top:0; }
+      #root .bios { display:grid; grid-template-columns:1fr; gap:0; }
+      #root .bio { display:grid; grid-template-columns:1fr 1.7fr; gap:.5rem 2rem; }
+      #root .bio p { grid-column:2; grid-row:1 / span 2; margin:0; }
+      #root .bio .person-name { font-size:2rem; }
+      #root .article-list { border-top:1px solid var(--rule); padding:0; }
+      #root .article-list > div { padding:1.5rem 0; }
+      #root .article-list h3 { font-family:Georgia,serif; font-weight:400; }
+      #root .plain-list { border:0; border-bottom:1px solid #ddd; background:transparent; border-radius:0; padding:.8rem 0; }
+      #root a:focus-visible, #root button:focus-visible { outline:2px solid #555; outline-offset:4px; }
+      @media(max-width:700px){
+        #root .site-width { width:90%; }
+        #root .service-paths, #root .commercial-scopes > div, #root .custom-editorial > div, #root .bio { grid-template-columns:1fr; gap:.8rem; }
+        #root .service-paths > div+div { border-left:0; border-top:1px solid var(--rule); padding-left:0; }
+        #root .standard-row { grid-template-columns:2rem 1fr; gap:.5rem 1rem; }
+        #root .standard-row p { grid-column:2; }
+        #root .bio p { grid-column:auto; grid-row:auto; }
+        #root .statement { padding:1.8rem; }
+      }
     </style>
   </head>
 
@@ -135,10 +191,10 @@
         };
 
         function Button({ variant = "primary", href, onClick, className = "", children }) {
-          const base = "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition no-select";
+          const base = "editorial-button inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold transition no-select";
           const styles = {
             primary: "bg-black text-white hover:bg-neutral-800",
-            ghost: "border border-black/15 bg-white text-black hover:bg-neutral-100",
+            ghost: "editorial-link",
           };
           const Comp = href ? "a" : "button";
           return (
@@ -151,36 +207,20 @@
         const Divider = () => <div className="mx-auto h-px max-w-[88rem] bg-black/10" />;
 
         const Card = ({ children, className = "" }) => (
-          <div className={cn("rounded-[28px] border border-black/10 bg-white", className)}>{children}</div>
+          <div className={cn("editorial-block", className)}>{children}</div>
         );
 
         function SectionWrap({ eyebrow, title, subtitle, children, right }) {
           return (
-            <div className="mx-auto max-w-[88rem] px-4 py-14 md:py-16">
-              <div className="grid gap-8 md:grid-cols-2 md:items-end">
-                <div>
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">{eyebrow}</div>
-                  <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{title}</h2>
-                  {subtitle ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-black/65">{subtitle}</p> : null}
-                </div>
-                {right ? <div className="md:justify-self-end">{right}</div> : null}
+            <section className="site-width py-14 md:py-20">
+              <div className="section-head">
+                <div className="eyebrow">{eyebrow}</div>
+                {eyebrow ? <h1>{title}</h1> : <h2>{title}</h2>}
+                {subtitle && <p>{subtitle}</p>}
+                {right && <div className="mt-6">{right}</div>}
               </div>
-              <div className="mt-8">{children}</div>
-            </div>
-          );
-        }
-
-        function PlaceholderBlock({ title, body, tall = false }) {
-          return (
-            <Card className={cn("p-6", tall ? "min-h-[340px]" : "min-h-[220px]")}>
-              <div className="flex h-full flex-col justify-between">
-                <div>
-                  <div className="text-sm font-semibold uppercase tracking-[0.18em] text-black/45">Under construction</div>
-                  <div className="mt-4 text-xl font-semibold">{title}</div>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-black/65">{body}</p>
-                </div>
-              </div>
-            </Card>
+              <div className="mt-12">{children}</div>
+            </section>
           );
         }
 
@@ -205,31 +245,6 @@
           );
         }
 
-        function ConceptGallery() {
-          const items = [
-            ["Material direction", ASSETS.concepts.material, "material.jpg"],
-            ["Elevation planning", ASSETS.concepts.elevation, "Elevation.jpg"],
-            ["Lighting plan", ASSETS.concepts.lighting, "lighting.jpg"],
-            ["Kitchen concepts", ASSETS.concepts.kitchen, "Kitchen.jpg"],
-            ["Bath concepts", ASSETS.concepts.bath, "Bath.jpg"],
-            ["Outdoor living", ASSETS.concepts.outdoor, "outdoor.jpg"],
-          ];
-
-          return (
-            <div className="grid gap-4 md:grid-cols-3">
-              {items.map(([title, src, label]) => (
-                <Card key={title} className="overflow-hidden">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
-                    <ImageWithFallback src={src} alt={title} label={label} />
-                  </div>
-                  <div className="p-5">
-                    <div className="text-sm font-semibold">{title}</div>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          );
-        }
 
         function ProcessCards() {
           const rows = [
@@ -252,7 +267,7 @@
           ];
 
           return (
-            <div className="grid gap-4">
+            <div className="grid gap-x-10 md:grid-cols-2">
               {rows.map((r) => (
                 <Card key={r.k} className="p-5">
                   <div className="text-sm font-semibold">{r.k}</div>
@@ -276,12 +291,13 @@
           ];
 
           return (
-            <div className="grid gap-4 md:grid-cols-2">
-              {items.map(([t, d]) => (
-                <Card key={t} className="p-6">
-                  <div className="text-sm font-semibold">{t}</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">{d}</div>
-                </Card>
+            <div>
+              {items.map(([t, d], i) => (
+                <div key={t} className="standard-row">
+                  <span className="standard-number">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
               ))}
             </div>
           );
@@ -289,17 +305,17 @@
 
         function Bios() {
           return (
-            <div className="grid gap-6 md:grid-cols-2">
-              <Card className="p-6">
-                <div className="text-xl font-semibold">Jimmy Herblin</div>
-                <div className="mt-1 text-sm uppercase tracking-[0.16em] text-black/45">Chief Executive Officer</div>
+            <div className="bios">
+              <Card className="bio">
+                <div className="person-name">Jimmy Herblin</div>
+                <div className="text-sm text-black/55">Chief Executive Officer</div>
                 <p className="mt-4 text-sm leading-relaxed text-black/65">
                   Jimmy served as an officer in the Marine Corps and brings construction experience spanning remodels, additions, production housing, and luxury custom homes. He spent five years in the building materials industry, working directly with installers, investigating water intrusion, and educating architects on building science and proper material application. That experience informs his approach to quality control and long-term building performance. He holds a Bachelor of Science in Economics from Texas A&amp;M University and an MBA from Southern Methodist University.
                 </p>
               </Card>
-              <Card className="p-6">
-                <div className="text-xl font-semibold">Cyle Burton</div>
-                <div className="mt-1 text-sm uppercase tracking-[0.16em] text-black/45">Chief Operating Officer</div>
+              <Card className="bio">
+                <div className="person-name">Cyle Burton</div>
+                <div className="text-sm text-black/55">Chief Operating Officer</div>
                 <p className="mt-4 text-sm leading-relaxed text-black/65">
                   Cyle is a retired Marine Corps Sergeant Major and Bronze Star recipient with Valor. He brings significant construction experience across semi-custom production townhomes, luxury custom homes, multifamily, and light commercial work, along with a leadership style grounded in accountability, resourcefulness, follow-through, and strong relationship building under demanding conditions.
                 </p>
@@ -331,48 +347,21 @@
           );
         }
 
-        function VideoSection() {
-          return (
-            <div className="grid gap-6 md:grid-cols-[1.4fr_.9fr]">
-              <Card className="overflow-hidden">
-                <div className="aspect-video w-full bg-black">
-                  <video
-                    className="h-full w-full object-cover"
-                    src={ASSETS.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="auto"
-                  ></video>
-                </div>
-              </Card>
-              <PlaceholderBlock
-                title="Extended visual direction reel"
-                body="A longer visual reel will be added later."
-                tall
-              />
-            </div>
-          );
-        }
 
         function HomePage({ go }) {
           return (
             <>
-              <div className="mx-auto max-w-[88rem] px-4 pb-14 pt-10 md:pb-20 md:pt-16">
+              <div className="mx-auto site-width pb-14 pt-10 md:pb-20 md:pt-16">
                 <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center">
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Dallas-based | Serving DFW and Texas</div>
+                    <div className="eyebrow">Dallas-based | Serving DFW and Texas</div>
                     <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight md:text-6xl">
-                      Built on knowledge. Delivered through experience.
+                      Built on knowledge.<br />Delivered through experience.
                     </h1>
                     <p className="mt-6 max-w-2xl text-base leading-relaxed text-black/68 md:text-lg">
                       Star &amp; Brass Group is a Dallas-based, veteran-owned construction company specializing in commercial specialty installations and luxury custom homes. We combine hands-on construction experience, building science knowledge, detailed planning, and direct involvement in the field.
                     </p>
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                      <Button variant="primary" onClick={() => go("commercial")}>Commercial projects <Icon.ArrowRight className="h-4 w-4" /></Button>
-                      <Button variant="ghost" onClick={() => go("custom")}>Custom homes <Icon.ArrowRight className="h-4 w-4" /></Button>
-                    </div>
+
                   </div>
 
                   <div className="flex aspect-video w-full items-center justify-center p-6 md:p-10">
@@ -388,24 +377,24 @@
               <Divider />
 
               <SectionWrap
-                eyebrow="Two service lines"
-                title="Choose the project path that fits your needs"
+                eyebrow=""
+                title="Our work"
                 subtitle="The work is different, but the operating standard is the same: clear scopes, disciplined coordination, accountable execution, and professional closeout."
               >
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="service-paths">
                   <Card className="p-6 md:p-8">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Commercial projects</div>
+                    <div className="eyebrow">Commercial projects</div>
                     <h3 className="mt-3 text-2xl font-semibold tracking-tight">Specialty installation for general contractors</h3>
                     <p className="mt-4 text-sm leading-relaxed text-black/65">
                       Specialty cladding, sound board, structural and miscellaneous steel, framing and cornice, specialty fencing, equipment screens, and architectural surrounds for HVAC and waste areas.
                     </p>
                     <div className="mt-6">
-                      <Button variant="primary" onClick={() => go("commercial")}>Explore commercial work <Icon.ArrowRight className="h-4 w-4" /></Button>
+                      <Button variant="ghost" onClick={() => go("commercial")}>Explore commercial work <Icon.ArrowRight className="h-4 w-4" /></Button>
                     </div>
                   </Card>
 
                   <Card className="p-6 md:p-8">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Custom homes</div>
+                    <div className="eyebrow">Custom homes</div>
                     <h3 className="mt-3 text-2xl font-semibold tracking-tight">Luxury residential construction</h3>
                     <p className="mt-4 text-sm leading-relaxed text-black/65">
                       Ground-up custom homes and major renovations with an emphasis on long-term performance, craftsmanship, architectural intent, and transparent cost-plus construction.
@@ -420,12 +409,12 @@
               <Divider />
 
               <SectionWrap
-                eyebrow="Why Star & Brass"
-                title="One operating standard across every project"
+                eyebrow=""
+                title="How we build."
                 subtitle="Whether we are installing a specialty commercial system or building a custom home, our responsibility is the same: understand the materials, plan the work, and verify that it is done correctly."
                 right={<Button variant="ghost" onClick={() => go("people")}>Meet the founders <Icon.ArrowRight className="h-4 w-4" /></Button>}
               >
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid gap-x-10 gap-y-2 md:grid-cols-2">
                   {[
                     ["Building science", "Understanding how materials interact, how assemblies perform, and how construction decisions affect long-term durability."],
                     ["Hands-on leadership", "Daily jobsite involvement, communication with trades, and inspection of work as it is performed."],
@@ -454,24 +443,13 @@
         }
 
         function CommercialPhotoGallery() {
+          const [failed, setFailed] = useState(false);
+          if (failed) return null;
           return (
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <Card className="overflow-hidden">
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
-                  <ImageWithFallback
-                    src={ASSETS.commercial[0]}
-                    alt="ChamClad installation"
-                    label="Upload chamclad.jpg"
-                  />
-                </div>
-                <div className="p-5">
-                  <div className="text-sm font-semibold">ChamClad installation</div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.16em] text-black/45">
-                    Jobsite photo
-                  </div>
-                </div>
-              </Card>
-            </div>
+            <figure className="max-w-3xl">
+              <img src={ASSETS.commercial[0]} alt="ChamClad installation" loading="lazy" onError={() => setFailed(true)} className="w-full h-auto" />
+              <figcaption className="mt-3 text-sm text-black/60">ChamClad installation — jobsite photograph</figcaption>
+            </figure>
           );
         }
 
@@ -506,7 +484,7 @@
           return (
             <SectionWrap
               eyebrow="Commercial projects"
-              title="Specialty commercial installation"
+              title="Built to perform."
               subtitle="Star & Brass Group supports general contractors with specialty exterior, interior, structural, and architectural installation scopes across Texas."
               right={
                 <Button variant="primary" onClick={() => go("contact")}>
@@ -515,7 +493,7 @@
                 </Button>
               }
             >
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="commercial-scopes">
                 {services.map((service) => (
                   <Card key={service.title} className="p-6">
                     <div className="text-lg font-semibold">{service.title}</div>
@@ -526,7 +504,7 @@
                 ))}
               </div>
 
-              <Card className="mt-8 p-6 md:p-8">
+              <Card className="statement">
                 <h2 className="text-2xl font-semibold tracking-tight">We understand what general contractors need from their subcontractors.</h2>
                 <p className="mt-4 max-w-4xl text-sm leading-relaxed text-black/65">Having managed construction projects ourselves, we understand the consequences of incomplete scopes, missed deliveries, poor communication, and unreliable installation schedules. Our goal is to reduce the general contractor's management burden through clear proposals, coordinated procurement, prepared crews, direct field supervision, and dependable follow-through.</p>
               </Card>
@@ -535,15 +513,15 @@
                   href="https://www.homasote.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="group overflow-hidden rounded-[28px] border border-black/10 bg-[#173b2d] p-7 text-white transition hover:-translate-y-1 hover:shadow-xl"
+                  className="manufacturer"
                 >
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-white/65">
+                  <div className="text-[11px] uppercase tracking-[0.22em] eyebrow">
                     Sound-control building board
                   </div>
                   <div className="mt-5 text-4xl font-black tracking-[-0.04em]">
                     HOMASOTE
                   </div>
-                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75">
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-black/65">
                     Learn more about Homasote sound-control and building board products directly from the manufacturer.
                   </p>
                   <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
@@ -556,9 +534,9 @@
                   href="https://chamclad.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="group overflow-hidden rounded-[28px] border border-black/10 bg-black p-7 text-white transition hover:-translate-y-1 hover:shadow-xl"
+                  className="manufacturer"
                 >
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-white/60">
+                  <div className="text-[11px] uppercase tracking-[0.22em] eyebrow">
                     Architectural cladding systems
                   </div>
                   <div className="mt-5 text-4xl font-black tracking-[-0.04em]">
@@ -577,14 +555,14 @@
               <div className="mt-12">
                 <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                   <div>
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">
+                    <div className="eyebrow">
                       Commercial field work
                     </div>
                     <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
                       Jobsite photo gallery
                     </h3>
                     <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/65">
-                      This gallery is ready for current commercial jobsite photography as projects progress.
+                      A look at our specialty installation work in the field.
                     </p>
                   </div>
                   <Button variant="ghost" onClick={() => go("contact")}>
@@ -611,9 +589,9 @@
                 subtitle="A beautiful home should be as well built behind the walls as it is finished on the surface. We work with homeowners, architects, and designers who value both architectural detail and long-term performance."
                 right={<Button variant="primary" onClick={() => go("contact")}>Discuss your home <Icon.ArrowRight className="h-4 w-4" /></Button>}
               >
-                <div className="grid gap-8 md:grid-cols-[1.05fr_.95fr] md:items-start">
+                <div className="grid gap-12 md:grid-cols-[1.5fr_1fr] md:items-start">
                   <Card className="p-6 md:p-8">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Our residential focus</div>
+                    <div className="eyebrow">Our residential focus</div>
                     <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Quality beyond what you can see</h2>
                     <div className="mt-5 grid gap-4 text-sm leading-relaxed text-black/65">
                       <p>Luxury is not simply a collection of expensive finishes. A custom-home budget offers the opportunity to invest in the details that protect the home long after construction is complete.</p>
@@ -622,11 +600,11 @@
                   </Card>
 
                   <Card className="p-6 md:p-8">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Best fit</div>
+                    <div className="eyebrow">Best fit</div>
                     <div className="mt-4 grid gap-3">
                       {["Ground-up luxury custom homes", "Architect-led residential projects", "Major additions and whole-home renovations", "Projects requiring detailed preconstruction", "Homes with complex materials and assemblies"].map((item) => (
-                        <div key={item} className="flex items-start gap-3 rounded-2xl border border-black/10 bg-neutral-50 p-4">
-                          <Icon.Check className="mt-0.5 h-4 w-4 shrink-0" />
+                        <div key={item} className="plain-list">
+                          
                           <span className="text-sm font-medium">{item}</span>
                         </div>
                       ))}
@@ -634,7 +612,7 @@
                   </Card>
                 </div>
 
-                <div className="mt-8 grid gap-4 md:grid-cols-3">
+                <div className="mt-8 custom-editorial">
                   {[
                     ["Direct involvement from the owners", "We believe builders belong on their jobsites. We set trades up for success, inspect what we expect, and address deficiencies before they are concealed or become expensive problems."],
                     ["Protecting architectural intent", "We work with the architect and design team to understand the vision, communicate details to our trade partners, and identify construction challenges before they compromise the design."],
@@ -648,7 +626,7 @@
                 </div>
                 <div className="mt-12">
                   <div className="max-w-3xl">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">The building experience</div>
+                    <div className="eyebrow">The building experience</div>
                     <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Structured from preconstruction through home delivery</h2>
                     <p className="mt-3 text-sm leading-relaxed text-black/65">The goal is not more paperwork. The goal is fewer surprises, better decisions, and a finished home that reflects the work of the entire design and construction team.</p>
                   </div>
@@ -661,57 +639,12 @@
           );
         }
 
-        function ApproachPage({ go }) {
-          return (
-            <SectionWrap
-              eyebrow="Approach"
-              title="How we run work"
-              subtitle="Predictable outcomes come from disciplined systems, strong communication, and early identification of risk."
-              right={<Button variant="ghost" onClick={() => go("contact")}>Start a conversation <Icon.ArrowRight className="h-4 w-4" /></Button>}
-            >
-              <div className="grid gap-6 md:grid-cols-2">
-                <Card className="p-6 md:p-8">
-                  <div className="text-xl font-semibold">How we approach a project</div>
-                  <div className="mt-5 grid gap-4 text-sm leading-relaxed text-black/65">
-                    <p>Star & Brass Group approaches custom homebuilding with the belief that premium homes require premium process. We do not view process as bureaucracy. We view it as the framework that protects quality, budget, schedule, and client confidence.</p>
-                    <p>Our role is to function as a builder-partner that brings clarity to complex projects, identifies risk early, and creates a more professional building experience from preconstruction through closeout.</p>
-                    <div className="mt-4 flex justify-center">
-                      <div className="w-52 opacity-20 md:w-60">
-                        <img src="logo.png" alt="Star & Brass Group logo" className="h-auto w-full object-contain" />
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-                <ProcessCards />
-              </div>
-
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Early alignment</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Successful projects are often won or lost before the first major trade mobilizes. We place strong value on early review of plans, specifications, site conditions, owner priorities, finish expectations, and likely cost drivers so issues are addressed before they become expensive.</div>
-                </Card>
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Communication</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Homeowners, architects, interior designers, landscape architects, engineers, and consultants should not have to guess where a project stands. We believe it is our job to surface issues early, communicate clearly, and keep the team aligned as the project moves forward.</div>
-                </Card>
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Design stewardship</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Luxury custom homes rise or fall on execution of detail, alignment, proportion, and material transitions. We work to actively protect design intent in the field rather than let it erode during construction.</div>
-                </Card>
-                <Card className="p-6">
-                  <div className="text-sm font-semibold">Problem-solving mindset</div>
-                  <div className="mt-2 text-sm leading-relaxed text-black/65">Construction always involves friction. Our philosophy is that problems should be addressed early, calmly, and directly, with ownership of issues and a bias toward solutions rather than excuses.</div>
-                </Card>
-              </div>
-            </SectionWrap>
-          );
-        }
 
         function StandardsPage({ go }) {
           return (
             <SectionWrap
               eyebrow="Standards"
-              title="Disciplined project management from planning through closeout"
+              title="Our standards."
               subtitle="Successful projects cannot be managed with rough assumptions, vague scopes, unclear allowances, or reactive change-order practices. These standards guide both our commercial specialty installations and custom home projects."
               right={<Button variant="ghost" onClick={() => go("contact")}>Contact us <Icon.ArrowRight className="h-4 w-4" /></Button>}
             >
@@ -725,7 +658,7 @@
           return (
             <SectionWrap
               eyebrow="People"
-              title="Founders"
+              title="The people behind the work."
               subtitle="Two founders with complementary strengths in business development, preconstruction, operations, field leadership, and relationship-driven execution."
               right={<Button variant="ghost" onClick={() => go("contact")}>Get in touch <Icon.ArrowRight className="h-4 w-4" /></Button>}
             >
@@ -752,7 +685,7 @@
                       "Target start window",
                       "Any early budget expectations"
                     ].map((item) => (
-                      <div key={item} className="rounded-2xl border border-black/10 bg-neutral-50 px-4 py-3">{item}</div>
+                      <div key={item} className="plain-list">{item}</div>
                     ))}
                   </div>
                 </Card>
@@ -822,13 +755,13 @@
         function UpcomingInsights() {
           const upcoming = UPCOMING_ARTICLES.filter(topic => !publishedArticles.some(article => article.slug === topic.slug || article.title.toLowerCase() === topic.title.toLowerCase()));
           return (
-            <div className="mx-auto max-w-[88rem] px-4 py-12 md:py-16">
+            <div className="mx-auto site-width py-12 md:py-16">
               {upcoming.length > 0 && (
                 <section>
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">In the works</div>
+                  <div className="eyebrow">In the works</div>
                   <h2 className="mt-3 text-3xl font-semibold tracking-tight">Upcoming articles</h2>
                   <p className="mt-4 max-w-3xl text-base leading-relaxed text-black/65">Interested in a particular subject? Let us know. Reader interest helps us prioritize which articles we develop and publish next.</p>
-                  <Card className="mt-8 divide-y divide-black/10">
+                  <Card className="mt-8 article-list divide-y divide-black/10">
                     {upcoming.map(topic => (
                       <div key={topic.slug} className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
                         <div className="max-w-3xl">
@@ -859,9 +792,9 @@
           const gridArticles = category === "All" ? visible.slice(1) : visible;
           return (
             <>
-              <div className="mx-auto max-w-[88rem] px-4 py-14 md:py-20">
+              <div className="mx-auto site-width py-14 md:py-20">
                 <div className="max-w-3xl">
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Star &amp; Brass Group | Insights</div>
+                  <div className="eyebrow">Star &amp; Brass Group | Insights</div>
                   <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">A builder's perspective.</h1>
                   <p className="mt-5 text-base leading-relaxed text-black/65 md:text-lg">Practical perspectives on building science, construction management, and the decisions that shape the performance and quality of residential and commercial projects. Written from experience in the field for homeowners, architects, and construction professionals.</p>
                 </div>
@@ -873,13 +806,13 @@
                 )}
               </div>
               <Divider />
-              <div className="mx-auto max-w-[88rem] px-4 py-12 md:py-16">
+              <div className="mx-auto site-width py-12 md:py-16">
                 <h2 className="text-2xl font-semibold tracking-tight">{featured ? "Explore articles" : "What we'll cover"}</h2>
                 {featured ? (
                   <>
                     <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter articles">
                       {["All", ...INSIGHT_TOPICS].map(topic => (
-                        <button key={topic} onClick={() => setCategory(topic)} aria-pressed={category === topic} className={cn("rounded-full border px-4 py-2 text-sm transition", category === topic ? "border-black bg-black text-white" : "border-black/15 hover:bg-neutral-100")}>{topic}</button>
+                        <button key={topic} onClick={() => setCategory(topic)} aria-pressed={category === topic} className={cn("border px-4 py-2 text-sm transition", category === topic ? "border-black bg-black text-white" : "border-black/15 hover:bg-neutral-100")}>{topic}</button>
                       ))}
                     </div>
                     <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -937,7 +870,7 @@
               <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">{article.title}</h1>
               <p className="mt-5 text-lg leading-relaxed text-black/65">{article.summary}</p>
               <p className="mt-5 text-sm text-black/55">By {article.author} · {articleDate(article.date)}</p>
-              <div className="mt-8 overflow-hidden rounded-[28px]"><ArticleCover key={article.slug} article={article} featured /></div>
+              <div className="mt-8 overflow-hidden "><ArticleCover key={article.slug} article={article} featured /></div>
               <div className="mx-auto mt-10 max-w-3xl">
                 {article.sections.map((section, index) => (
                   <section key={index} className="mb-8">
@@ -1002,7 +935,7 @@
           }, [page]);
 
           return (
-            <div className="min-h-screen bg-white text-black">
+            <div className="site-shell min-h-screen">
               <header className="sticky top-0 z-50 border-b border-black/10 bg-white/90 backdrop-blur">
                 <div className="mx-auto flex max-w-[88rem] items-center justify-between gap-4 px-4 py-4">
                   <button onClick={() => setPage("home")} className="text-left no-select">
@@ -1014,9 +947,10 @@
                     {nav.map((n) => (
                       <button
                         key={n.id}
+                        aria-current={page === n.id ? "page" : undefined}
                         onClick={() => setPage(n.id)}
                         className={cn(
-                          "text-[11px] font-semibold uppercase tracking-[0.22em] transition no-select",
+                          "nav-link transition no-select",
                           page === n.id ? "text-black" : "text-black/45 hover:text-black"
                         )}
                       >
@@ -1025,15 +959,6 @@
                     ))}
                   </nav>
 
-                  <div className="hidden items-center gap-2 xl:flex">
-                    <Button variant="ghost" href={BRAND.phoneHref}>
-                      <Icon.Phone className="h-4 w-4" />
-                      Call
-                    </Button>
-                    <Button variant="primary" onClick={() => setPage("contact")}>
-                      Contact
-                    </Button>
-                  </div>
 
                   <div className="flex items-center gap-2 xl:hidden">
                     <Button
@@ -1045,7 +970,7 @@
                     </Button>
                     <button
                       onClick={() => setMobileMenuOpen((v) => !v)}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-black"
+                      className="inline-flex h-11 w-11 items-center justify-center border border-black/15 bg-white text-black"
                       aria-label="Toggle menu"
                       aria-expanded={mobileMenuOpen}
                     >
@@ -1076,14 +1001,14 @@
 
                 {mobileMenuOpen ? (
                   <div className="border-t border-black/10 bg-white xl:hidden">
-                    <div className="mx-auto max-w-[88rem] px-4 py-4">
+                    <div className="mx-auto site-width py-4">
                       <div className="grid gap-2">
                         {nav.map((n) => (
                           <button
                             key={n.id}
                             onClick={() => setPage(n.id)}
                             className={cn(
-                              "flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-medium transition",
+                              "flex w-full items-center justify-between border-b px-4 py-3 text-left text-sm font-medium transition",
                               page === n.id
                                 ? "border-black bg-black text-white"
                                 : "border-black/10 bg-white text-black hover:bg-neutral-100"
@@ -1095,7 +1020,7 @@
                         ))}
                         <a
                           href={BRAND.phoneHref}
-                          className="mt-2 flex items-center justify-center gap-2 rounded-2xl border border-black/10 bg-neutral-100 px-4 py-3 text-sm font-medium text-black"
+                          className="mt-2 flex items-center justify-center gap-2  border border-black/10 bg-neutral-100 px-4 py-3 text-sm font-medium text-black"
                         >
                           <Icon.Phone className="h-4 w-4" />
                           Call
@@ -1117,11 +1042,11 @@
               </main>
 
               <footer className="border-t border-black/10 bg-white">
-                <div className="mx-auto max-w-[88rem] px-4 py-10">
+                <div className="mx-auto site-width py-10">
                   <div className="grid gap-6 md:grid-cols-2 md:items-center">
                     <div>
                       <div className="text-sm font-semibold">{BRAND.name}</div>
-                      <div className="mt-1 text-xs uppercase tracking-[0.16em] text-black/45">
+                      <div className="mt-1 text-xs text-black/55">
                         Dallas-based | Commercial specialty work + luxury custom homes | Serving DFW
                       </div>
                     </div>
@@ -1130,7 +1055,7 @@
                         <button
                           key={n.id}
                           onClick={() => setPage(n.id)}
-                          className="text-[11px] uppercase tracking-[0.22em] text-black/45 hover:text-black no-select"
+                          className="eyebrow hover:text-black no-select"
                         >
                           {n.label}
                         </button>
