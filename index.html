@@ -818,6 +818,51 @@
           );
         }
 
+        // Edit this list as new topics are planned. Published titles are hidden automatically.
+        const UPCOMING_ARTICLES = [
+          { slug: "behind-the-walls", title: "What You Don't See Behind the Walls", category: "Building Science", status: "In development", summary: "Why concealed construction details matter more than most homeowners realize." },
+          { slug: "building-code", title: "Building Code Is the Minimum, Not the Goal", category: "Building Science", status: "Planned", summary: "Understanding the difference between code compliance and quality construction." },
+          { slug: "trade-partners", title: "Setting Trade Partners Up for Success", category: "Construction Management", status: "Planned", summary: "How jobsite preparation, communication and leadership influence craftsmanship." },
+          { slug: "cost-plus", title: "Understanding Cost-Plus Construction", category: "Custom Homes", status: "Planned", summary: "How detailed budgeting and financial transparency protect the homeowner." },
+        ];
+
+        function insightEmail(subject, body) {
+          return BRAND.emailHref + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        }
+
+        function UpcomingInsights() {
+          const upcoming = UPCOMING_ARTICLES.filter(topic => !publishedArticles.some(article => article.slug === topic.slug || article.title.toLowerCase() === topic.title.toLowerCase()));
+          return (
+            <div className="mx-auto max-w-[88rem] px-4 py-12 md:py-16">
+              {upcoming.length > 0 && (
+                <section>
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">In the works</div>
+                  <h2 className="mt-3 text-3xl font-semibold tracking-tight">Upcoming articles</h2>
+                  <p className="mt-4 max-w-3xl text-base leading-relaxed text-black/65">Interested in a particular subject? Let us know. Reader interest helps us prioritize which articles we develop and publish next.</p>
+                  <Card className="mt-8 divide-y divide-black/10">
+                    {upcoming.map(topic => (
+                      <div key={topic.slug} className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+                        <div className="max-w-3xl">
+                          <div className="text-xs text-black/50">{topic.category} · {topic.status}</div>
+                          <h3 className="mt-2 text-xl font-semibold tracking-tight">{topic.title}</h3>
+                          <p className="mt-2 text-sm leading-relaxed text-black/65">{topic.summary}</p>
+                        </div>
+                        <Button variant="ghost" className="shrink-0 self-start sm:self-center" href={insightEmail("Article interest: " + topic.title, "I am interested in your upcoming article, " + topic.title + ". I would appreciate seeing this topic prioritized.")}>Express interest <Icon.ArrowRight className="h-4 w-4" /></Button>
+                      </div>
+                    ))}
+                  </Card>
+                </section>
+              )}
+              <Card className="mt-10 p-7 md:p-10">
+                <h2 className="text-2xl font-semibold tracking-tight">What would you like us to cover?</h2>
+                <p className="mt-4 max-w-3xl text-base leading-relaxed text-black/65">We believe sharing construction knowledge benefits homeowners, architects and contractors alike. Have a construction question or a subject you would like us to explore? We welcome your suggestions.</p>
+                <div className="mt-6"><Button href={insightEmail("Star & Brass Group - Article suggestion", "I would like to suggest the following article topic:\n\n")}>Suggest an article topic <Icon.ArrowRight className="h-4 w-4" /></Button></div>
+                <p className="mt-3 text-xs text-black/55">These buttons open a prefilled message in your email application.</p>
+              </Card>
+            </div>
+          );
+        }
+
         function InsightsPage() {
           const [category, setCategory] = useState("All");
           const featured = publishedArticles[0];
@@ -869,6 +914,8 @@
                   </>
                 )}
               </div>
+              <Divider />
+              <UpcomingInsights />
             </>
           );
         }
