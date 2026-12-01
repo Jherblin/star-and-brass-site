@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Star & Brass Group</title>
+    <title>Star &amp; Brass Group</title>
+    <meta name="description" content="Dallas-based veteran-owned construction company specializing in commercial specialty installations and luxury custom homes, with a focus on building science and hands-on project leadership." />
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -264,12 +265,14 @@
 
         function StandardsGrid() {
           const items = [
-            ["Scope clarity", "Detailed redline reviews and assumptions routed back to architect, interior designer, landscape architect, and engineers for direction."],
-            ["Bid coordination", "Multiple bids leveled apples-to-apples across labor, materials, schedule duration, and trade partner track record."],
-            ["Allowances", "Reduce allowances wherever possible and convert them into approved selections early to protect budget and schedule."],
-            ["Change orders", "No work stops, changes, or gets redirected until a formal change order is approved reflecting both cost and schedule impact."],
-            ["Schedule discipline", "Defined sequences, contractual duration expectations, and active management to avoid resequencing, trade stacking, and momentum loss."],
-            ["Quality standards", "Long-term trade relationships, building science fundamentals, and expectations that extend beyond what is immediately visible."],
+            ["Scope clarity", "Review drawings, specifications, site conditions, exclusions, and trade interfaces early. Resolve questions with the appropriate design team or general contractor before work begins."],
+            ["Budget accuracy", "Build estimates from actual quantities, defined scopes, and current supplier and trade pricing. Compare bids on an equivalent scope and update budgets as information changes."],
+            ["Schedule accountability", "Plan procurement, crew readiness, access, and trade sequencing in advance. Our no down days philosophy is about preventing avoidable delays, not rushing work."],
+            ["Material suitability", "Understand how products and assemblies perform together. Follow applicable manufacturer requirements, project specifications, and building codes."],
+            ["Quality verification", "Inspect work as it progresses, especially details that will be concealed. Correct deficiencies early rather than relying solely on final inspections."],
+            ["Trade relationships", "Respect the people doing the work. Provide clear direction, ready work areas, necessary materials, and timely decisions so crews can perform at their best."],
+            ["Change management", "Document proposed changes and their cost and schedule implications. Obtain the required approval before proceeding with changed work."],
+            ["Detailed closeout", "Complete punch work and organize applicable warranties, product information, and turnover documentation so the client has what they need after construction."],
           ];
 
           return (
@@ -291,7 +294,7 @@
                 <div className="text-xl font-semibold">Jimmy Herblin</div>
                 <div className="mt-1 text-sm uppercase tracking-[0.16em] text-black/45">Chief Executive Officer</div>
                 <p className="mt-4 text-sm leading-relaxed text-black/65">
-                  Jimmy is a Marine Corps veteran who brings broad construction experience spanning remodels, additions, semi-custom production townhomes, semi-custom production single-family homes, and luxury custom residential projects. He holds a Bachelor of Science from Texas A&amp;M University and an MBA from Southern Methodist University, and approaches construction with a strong respect for building science, proper material application, and long-term durability.
+                  Jimmy served as an officer in the Marine Corps and brings construction experience spanning remodels, additions, production housing, and luxury custom homes. He spent five years in the building materials industry, working directly with installers, investigating water intrusion, and educating architects on building science and proper material application. That experience informs his approach to quality control and long-term building performance. He holds a Bachelor of Science in Economics from Texas A&amp;M University and an MBA from Southern Methodist University.
                 </p>
               </Card>
               <Card className="p-6">
@@ -361,10 +364,10 @@
                   <div>
                     <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Dallas-based | Serving DFW and Texas</div>
                     <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight md:text-6xl">
-                      Disciplined construction across commercial and custom residential projects.
+                      Built on knowledge. Delivered through experience.
                     </h1>
                     <p className="mt-6 max-w-2xl text-base leading-relaxed text-black/68 md:text-lg">
-                      Star & Brass Group is a veteran-owned construction company serving general contractors, architects, and private clients through specialty commercial installation and luxury custom homebuilding.
+                      Star &amp; Brass Group is a Dallas-based, veteran-owned construction company specializing in commercial specialty installations and luxury custom homes. We combine hands-on construction experience, building science knowledge, detailed planning, and direct involvement in the field.
                     </p>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                       <Button variant="primary" onClick={() => go("commercial")}>Commercial projects <Icon.ArrowRight className="h-4 w-4" /></Button>
@@ -405,7 +408,7 @@
                     <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Custom homes</div>
                     <h3 className="mt-3 text-2xl font-semibold tracking-tight">Luxury residential construction</h3>
                     <p className="mt-4 text-sm leading-relaxed text-black/65">
-                      Ground-up luxury custom homes and major renovations supported by strong preconstruction, realistic budgeting, design-team coordination, schedule discipline, and detailed home delivery.
+                      Ground-up custom homes and major renovations with an emphasis on long-term performance, craftsmanship, architectural intent, and transparent cost-plus construction.
                     </p>
                     <div className="mt-6">
                       <Button variant="ghost" onClick={() => go("custom")}>Explore custom homes <Icon.ArrowRight className="h-4 w-4" /></Button>
@@ -419,15 +422,15 @@
               <SectionWrap
                 eyebrow="Why Star & Brass"
                 title="One operating standard across every project"
-                subtitle="Our background combines field construction, building materials, business development, and military leadership. That combination shapes how we plan, communicate, and execute."
+                subtitle="Whether we are installing a specialty commercial system or building a custom home, our responsibility is the same: understand the materials, plan the work, and verify that it is done correctly."
                 right={<Button variant="ghost" onClick={() => go("people")}>Meet the founders <Icon.ArrowRight className="h-4 w-4" /></Button>}
               >
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                   {[
-                    ["Clear scopes", "Work is defined early so responsibilities, exclusions, and handoffs are understood."],
-                    ["Field coordination", "Crews, access, materials, sequencing, and adjacent trades are planned before installation."],
-                    ["Professional communication", "Issues are surfaced early, documented clearly, and addressed with ownership."],
-                    ["Detailed closeout", "Punch work, warranties, trade contacts, and turnover records are organized and complete."],
+                    ["Building science", "Understanding how materials interact, how assemblies perform, and how construction decisions affect long-term durability."],
+                    ["Hands-on leadership", "Daily jobsite involvement, communication with trades, and inspection of work as it is performed."],
+                    ["Realistic budgeting", "Budgets built around actual scopes and current pricing, with clear communication about the financial consequences of decisions."],
+                    ["No down days", "Proactive scheduling, material procurement, and trade coordination to maintain momentum and prevent avoidable delays."],
                   ].map(([title, body]) => (
                     <Card key={title} className="p-6">
                       <div className="text-sm font-semibold">{title}</div>
@@ -523,6 +526,10 @@
                 ))}
               </div>
 
+              <Card className="mt-8 p-6 md:p-8">
+                <h2 className="text-2xl font-semibold tracking-tight">We understand what general contractors need from their subcontractors.</h2>
+                <p className="mt-4 max-w-4xl text-sm leading-relaxed text-black/65">Having managed construction projects ourselves, we understand the consequences of incomplete scopes, missed deliveries, poor communication, and unreliable installation schedules. Our goal is to reduce the general contractor's management burden through clear proposals, coordinated procurement, prepared crews, direct field supervision, and dependable follow-through.</p>
+              </Card>
               <div className="mt-10 grid gap-6 md:grid-cols-2">
                 <a
                   href="https://www.homasote.com/"
@@ -590,6 +597,7 @@
                   <CommercialPhotoGallery />
                 </div>
               </div>
+              <RelatedInsights topics={["Commercial Construction", "Construction Management"]} />
             </SectionWrap>
           );
         }
@@ -599,17 +607,17 @@
             <>
               <SectionWrap
                 eyebrow="Luxury custom homes"
-                title="A disciplined building process for one-of-a-kind homes"
-                subtitle="Star & Brass Group works with homeowners, architects, and designers to build custom residences where design intent, craftsmanship, budget clarity, and communication all matter."
+                title="We build homes you don’t forget."
+                subtitle="A beautiful home should be as well built behind the walls as it is finished on the surface. We work with homeowners, architects, and designers who value both architectural detail and long-term performance."
                 right={<Button variant="primary" onClick={() => go("contact")}>Discuss your home <Icon.ArrowRight className="h-4 w-4" /></Button>}
               >
                 <div className="grid gap-8 md:grid-cols-[1.05fr_.95fr] md:items-start">
                   <Card className="p-6 md:p-8">
                     <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Our residential focus</div>
-                    <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Protecting the design while making the project buildable</h2>
+                    <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Quality beyond what you can see</h2>
                     <div className="mt-5 grid gap-4 text-sm leading-relaxed text-black/65">
-                      <p>Luxury custom homes are not simply larger construction projects. They require close coordination among the homeowner, architect, interior designer, engineers, consultants, and specialty trades.</p>
-                      <p>Our role is to bring those groups together around clear decisions, realistic pricing, disciplined sequencing, and field execution that respects the architectural vision.</p>
+                      <p>Luxury is not simply a collection of expensive finishes. A custom-home budget offers the opportunity to invest in the details that protect the home long after construction is complete.</p>
+                      <p>From waterproofing and window flashing to insulation and material transitions, we pay particular attention to the work that will eventually be concealed. Building code establishes minimum requirements; our goal is to build for long-term performance, not merely pass inspections.</p>
                     </div>
                   </Card>
 
@@ -626,6 +634,18 @@
                   </Card>
                 </div>
 
+                <div className="mt-8 grid gap-4 md:grid-cols-3">
+                  {[
+                    ["Direct involvement from the owners", "We believe builders belong on their jobsites. We set trades up for success, inspect what we expect, and address deficiencies before they are concealed or become expensive problems."],
+                    ["Protecting architectural intent", "We work with the architect and design team to understand the vision, communicate details to our trade partners, and identify construction challenges before they compromise the design."],
+                    ["Transparent cost-plus construction", "Cost-plus should not mean an unpredictable budget. We build budgets from actual scopes and current trade pricing, review costs regularly, and communicate the cost and schedule impact of changes before proceeding."],
+                  ].map(([title, body]) => (
+                    <Card key={title} className="p-6">
+                      <h3 className="text-lg font-semibold">{title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-black/65">{body}</p>
+                    </Card>
+                  ))}
+                </div>
                 <div className="mt-12">
                   <div className="max-w-3xl">
                     <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">The building experience</div>
@@ -646,6 +666,7 @@
                   </div>
                   <div className="mt-6"><ConceptGallery /></div>
                 </div>
+                <RelatedInsights topics={["Building Science", "Custom Homes", "Construction Management"]} />
               </SectionWrap>
             </>
           );
@@ -701,11 +722,12 @@
           return (
             <SectionWrap
               eyebrow="Standards"
-              title="Preconstruction, budgeting, and standards"
-              subtitle="Successful projects cannot be managed with rough assumptions, vague scopes, unclear allowances, or reactive change-order practices."
+              title="Disciplined project management from planning through closeout"
+              subtitle="Successful projects cannot be managed with rough assumptions, vague scopes, unclear allowances, or reactive change-order practices. These standards guide both our commercial specialty installations and custom home projects."
               right={<Button variant="ghost" onClick={() => go("contact")}>Contact us <Icon.ArrowRight className="h-4 w-4" /></Button>}
             >
               <StandardsGrid />
+              <RelatedInsights topics={["Building Science", "Construction Management"]} />
             </SectionWrap>
           );
         }
@@ -736,8 +758,8 @@
                   <div className="mt-5 grid gap-3 text-sm text-black/68">
                     {[
                       "Property location",
-                      "New build or major renovation",
-                      "Architect or design team status",
+                      "Commercial scope, custom home, or major renovation",
+                      "Available plans, specifications, or design team status",
                       "Target start window",
                       "Any early budget expectations"
                     ].map((item) => (
@@ -760,6 +782,150 @@
           );
         }
 
+        // Add approved articles here, newest first. Drafts are not displayed.
+        // Example entry (uncomment and replace when ready to publish):
+        // { slug: "article-title", title: "Article title", category: "Building Science",
+        //   author: "Jimmy Herblin", date: "2026-12-01", image: "article-cover.jpg",
+        //   summary: "Short article introduction.",
+        //   sections: [{ heading: "", paragraphs: ["Article text."] }] },
+        const ARTICLES = [
+        ];
+        const INSIGHT_TOPICS = ["Building Science", "Construction Management", "Custom Homes", "Commercial Construction"];
+        const publishedArticles = ARTICLES.filter(a => a.published !== false);
+        const articleDate = (date) => new Date(date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+        const articleUrl = (article) => "#insights/" + encodeURIComponent(article.slug);
+
+        function ArticleCover({ article, featured = false }) {
+          const [failed, setFailed] = useState(false);
+          if (!article.image || failed) return null;
+          return <img src={article.image} alt={article.imageAlt || article.title} onError={() => setFailed(true)} loading="lazy" className={cn("w-full object-cover", featured ? "max-h-[460px] aspect-[16/10]" : "aspect-[16/10]")} />;
+        }
+
+        function ArticleCard({ article, featured = false }) {
+          return (
+            <Card className={cn("overflow-hidden", featured && "md:grid md:grid-cols-2 md:items-center")}>
+              <ArticleCover key={article.slug} article={article} featured={featured} />
+              <div className={cn("p-6", featured && "md:p-10")}>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-black/50">{article.category}</div>
+                <h3 className={cn("mt-3 font-semibold tracking-tight", featured ? "text-3xl md:text-4xl" : "text-xl")}>
+                  <a href={articleUrl(article)} className="hover:underline">{article.title}</a>
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-black/65">{article.summary}</p>
+                <div className="mt-5 text-xs text-black/50">{article.author} · {articleDate(article.date)}</div>
+                <div className="mt-5"><Button variant="ghost" href={articleUrl(article)}>Read article <Icon.ArrowRight className="h-4 w-4" /></Button></div>
+              </div>
+            </Card>
+          );
+        }
+
+        function InsightsPage() {
+          const [category, setCategory] = useState("All");
+          const featured = publishedArticles[0];
+          const visible = publishedArticles.filter(a => category === "All" || a.category === category);
+          const gridArticles = category === "All" ? visible.slice(1) : visible;
+          return (
+            <>
+              <div className="mx-auto max-w-[88rem] px-4 py-14 md:py-20">
+                <div className="max-w-3xl">
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-black/45">Star &amp; Brass Group | Insights</div>
+                  <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">A builder's perspective.</h1>
+                  <p className="mt-5 text-base leading-relaxed text-black/65 md:text-lg">Practical perspectives on building science, construction management, and the decisions that shape the performance and quality of residential and commercial projects. Written from experience in the field for homeowners, architects, and construction professionals.</p>
+                </div>
+                {featured && (
+                  <div className="mt-12">
+                    <div className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-black/50">Featured article</div>
+                    <ArticleCard article={featured} featured />
+                  </div>
+                )}
+              </div>
+              <Divider />
+              <div className="mx-auto max-w-[88rem] px-4 py-12 md:py-16">
+                <h2 className="text-2xl font-semibold tracking-tight">{featured ? "Explore articles" : "What we'll cover"}</h2>
+                {featured ? (
+                  <>
+                    <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter articles">
+                      {["All", ...INSIGHT_TOPICS].map(topic => (
+                        <button key={topic} onClick={() => setCategory(topic)} aria-pressed={category === topic} className={cn("rounded-full border px-4 py-2 text-sm transition", category === topic ? "border-black bg-black text-white" : "border-black/15 hover:bg-neutral-100")}>{topic}</button>
+                      ))}
+                    </div>
+                    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                      {gridArticles.map(article => <ArticleCard key={article.slug} article={article} />)}
+                    </div>
+                    {!gridArticles.length && <p className="mt-5 text-sm text-black/60">{category === "All" ? "More articles to come." : "No published articles in this category yet."}</p>}
+                  </>
+                ) : (
+                  <>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                      {[
+                        ["Building Science", "Water management, building envelopes, materials, and long-term performance."],
+                        ["Construction Management", "Budgeting, scheduling, coordination, and quality control."],
+                        ["Custom Homes", "The details and decisions behind building a custom home."],
+                        ["Commercial Construction", "Specialty installations, field execution, and trade coordination."],
+                      ].map(([title, description]) => (
+                        <Card key={title} className="p-6"><h3 className="font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-black/65">{description}</p></Card>
+                      ))}
+                    </div>
+                    <p className="mt-8 text-sm text-black/55">Our first articles are in development. Check back for new perspectives from Star &amp; Brass Group.</p>
+                  </>
+                )}
+              </div>
+            </>
+          );
+        }
+
+        function RelatedInsights({ topics }) {
+          const related = publishedArticles.filter(article => topics.includes(article.category)).slice(0, 3);
+          if (!related.length) return null;
+          return (
+            <div className="mt-12 border-t border-black/10 pt-8">
+              <h2 className="text-2xl font-semibold tracking-tight">Related insights</h2>
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                {related.map(article => <ArticleCard key={article.slug} article={article} />)}
+              </div>
+            </div>
+          );
+        }
+
+        function ArticlePage({ article }) {
+          if (!article) return (
+            <div className="mx-auto max-w-3xl px-4 py-20">
+              <h1 className="text-3xl font-semibold">Article not available</h1>
+              <p className="mt-4 text-black/65">This article may not have been published yet.</p>
+              <div className="mt-6"><Button href="#insights">Back to Insights</Button></div>
+            </div>
+          );
+          return (
+            <article className="mx-auto max-w-4xl px-4 py-12 md:py-20">
+              <a href="#insights" className="text-sm font-semibold text-black/60 hover:text-black">← All insights</a>
+              <div className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-black/50">{article.category}</div>
+              <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">{article.title}</h1>
+              <p className="mt-5 text-lg leading-relaxed text-black/65">{article.summary}</p>
+              <p className="mt-5 text-sm text-black/55">By {article.author} · {articleDate(article.date)}</p>
+              <div className="mt-8 overflow-hidden rounded-[28px]"><ArticleCover key={article.slug} article={article} featured /></div>
+              <div className="mx-auto mt-10 max-w-3xl">
+                {article.sections.map((section, index) => (
+                  <section key={index} className="mb-8">
+                    {section.heading && <h2 className="mb-4 text-2xl font-semibold tracking-tight">{section.heading}</h2>}
+                    {section.paragraphs.map((paragraph, i) => <p key={i} className="mb-5 whitespace-pre-line text-base leading-8 text-black/80">{paragraph}</p>)}
+                  </section>
+                ))}
+                <div className="mt-12 border-t border-black/10 pt-8"><Button variant="ghost" href="#insights">Explore more insights</Button></div>
+              </div>
+            </article>
+          );
+        }
+
+        function readRoute() {
+          const hash = window.location.hash.slice(1);
+          if (hash === "insights") return { page: "insights", slug: "" };
+          if (hash.startsWith("insights/")) {
+            try { return { page: "insights", slug: decodeURIComponent(hash.slice(9)) }; }
+            catch (_) { return { page: "insights", slug: "" }; }
+          }
+          const pages = ["home", "commercial", "custom", "standards", "people", "contact"];
+          return { page: pages.includes(hash) ? hash : "home", slug: "" };
+        }
+
         function App() {
           const nav = useMemo(() => ([
             { id: "home", label: "Home" },
@@ -767,10 +933,32 @@
             { id: "custom", label: "Custom Homes" },
             { id: "standards", label: "Standards" },
             { id: "people", label: "People" },
+            { id: "insights", label: "Insights" },
             { id: "contact", label: "Contact" },
           ]), []);
 
-          const [page, setPage] = useState("home");
+          const [route, setRoute] = useState(readRoute);
+          const page = route.page;
+          const activeArticle = publishedArticles.find(a => a.slug === route.slug);
+          function setPage(nextPage) {
+            const hash = nextPage === "home" ? "" : "#" + nextPage;
+            window.history.pushState(null, "", window.location.pathname + window.location.search + hash);
+            setRoute({ page: nextPage, slug: "" });
+            setMobileMenuOpen(false);
+            window.scrollTo(0, 0);
+          }
+          useEffect(() => {
+            const sync = () => { setRoute(readRoute()); window.scrollTo(0, 0); };
+            window.addEventListener("hashchange", sync);
+            window.addEventListener("popstate", sync);
+            return () => {
+              window.removeEventListener("hashchange", sync);
+              window.removeEventListener("popstate", sync);
+            };
+          }, []);
+          useEffect(() => {
+            document.title = activeArticle ? activeArticle.title + " | Star & Brass Group" : page === "insights" ? "Insights | Star & Brass Group" : "Star & Brass Group";
+          }, [page, activeArticle]);
           const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
           useEffect(() => {
@@ -786,7 +974,7 @@
                     <div className="text-sm text-black/50">{BRAND.city}</div>
                   </button>
 
-                  <nav className="hidden items-center gap-6 md:flex">
+                  <nav className="hidden items-center gap-5 xl:flex">
                     {nav.map((n) => (
                       <button
                         key={n.id}
@@ -801,7 +989,7 @@
                     ))}
                   </nav>
 
-                  <div className="hidden items-center gap-2 md:flex">
+                  <div className="hidden items-center gap-2 xl:flex">
                     <Button variant="ghost" href={BRAND.phoneHref}>
                       <Icon.Phone className="h-4 w-4" />
                       Call
@@ -811,7 +999,7 @@
                     </Button>
                   </div>
 
-                  <div className="flex items-center gap-2 md:hidden">
+                  <div className="flex items-center gap-2 xl:hidden">
                     <Button
                       variant="primary"
                       onClick={() => setPage("contact")}
@@ -851,7 +1039,7 @@
                 </div>
 
                 {mobileMenuOpen ? (
-                  <div className="border-t border-black/10 bg-white md:hidden">
+                  <div className="border-t border-black/10 bg-white xl:hidden">
                     <div className="mx-auto max-w-[88rem] px-4 py-4">
                       <div className="grid gap-2">
                         {nav.map((n) => (
@@ -888,6 +1076,7 @@
                 {page === "custom" && <CustomHomesPage go={setPage} />}
                 {page === "standards" && <StandardsPage go={setPage} />}
                 {page === "people" && <PeoplePage go={setPage} />}
+                {page === "insights" && (route.slug ? <ArticlePage article={activeArticle} /> : <InsightsPage />)}
                 {page === "contact" && <ContactPage />}
               </main>
 
